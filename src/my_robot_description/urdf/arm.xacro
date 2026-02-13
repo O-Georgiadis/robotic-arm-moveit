@@ -1,0 +1,205 @@
+<?xml version="1.0"?>
+    <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+        
+        <xacro:property name="base_length" value="0.4" />
+        <xacro:property name="base_width" value="0.4" />
+        <xacro:property name="base_height" value="0.1" />
+
+        <xacro:property name="shoulder_link_length" value="0.5"/>
+        <xacro:property name="shoulder_link_radius" value="0.1"/>
+
+        <xacro:property name="arm_link_length" value="0.6"/>
+        <xacro:property name="arm_link_radius" value="0.05"/>
+
+        <xacro:property name="elbow_link_length" value="0.1"/>
+        <xacro:property name="elbow_link_radius" value="0.05"/>
+
+        <xacro:property name="forearm_link_length" value="0.5"/>
+        <xacro:property name="forearm_link_radius" value="0.05"/>
+
+        <xacro:property name="wrist_link_length" value="0.1"/>
+        <xacro:property name="wrist_link_width" value="0.1"/>
+        <xacro:property name="wrist_link_height" value="0.05"/>
+
+        <xacro:property name="hand_link_length" value="0.1"/>
+        <xacro:property name="hand_link_width" value="0.1"/>
+        <xacro:property name="hand_link_height" value="0.02"/>
+        
+
+        
+
+        <link name="base_link">
+            <visual>
+                <geometry>
+                    <box size="${base_length} ${base_width} ${base_height}"/>
+                </geometry>
+                <origin xyz="0 0 0.05" rpy="0 0 0"/>
+                <material name="grey"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="${base_length} ${base_width} ${base_height}"/>
+                </geometry>
+                <origin xyz="0 0 0.05" rpy="0 0 0"/>
+            </collision>
+        </link>
+
+        <link name="shoulder_link">
+            <visual>
+                <geometry>
+                    <cylinder length="${shoulder_link_length}" radius="${shoulder_link_radius}"/>
+                </geometry>
+                <origin xyz="0 0 ${shoulder_link_length/2.0}" rpy="0 0 0"/>
+                <material name="blue"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder length="${shoulder_link_length}" radius="${shoulder_link_radius}"/>
+                </geometry>
+                <origin xyz="0 0 ${shoulder_link_length/2.0}" rpy="0 0 0"/>
+            </collision>
+        </link>
+
+        <link name="arm_link">
+            <visual>
+                <geometry>
+                    <cylinder length="${arm_link_length}" radius="${arm_link_radius}"/>
+                </geometry>
+                <origin xyz="0 0 ${(arm_link_length/2.0)}" rpy="0 0 0"/>
+                <material name="grey"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder length="${arm_link_length}" radius="${arm_link_radius}"/>
+                </geometry>
+                <origin xyz="0 0 ${(arm_link_length/2.0)}" rpy="0 0 0"/>
+            </collision>
+        </link>
+
+        <link name="elbow_link">
+            <visual>
+                <geometry>
+                    <cylinder length="${elbow_link_length}" radius="${elbow_link_radius}"/>
+                </geometry>
+                <origin xyz="0 0 ${(elbow_link_length/2.0)}" rpy="0 0 0"/>
+                <material name="blue"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder length="${elbow_link_length}" radius="${elbow_link_radius}"/>
+                </geometry>
+                <origin xyz="0 0 ${(elbow_link_length/2.0)}" rpy="0 0 0"/>
+            </collision>
+        </link>
+
+        <link name="forearm_link">
+            <visual>
+                <geometry>
+                    <cylinder length="${forearm_link_length}" radius="${forearm_link_radius}"/>
+                </geometry>
+                <origin xyz="0 0 ${forearm_link_length/2.0}" rpy="0 0 0"/>
+                <material name="grey"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <cylinder length="${forearm_link_length}" radius="${forearm_link_radius}"/>
+                </geometry>
+                <origin xyz="0 0 ${forearm_link_length/2.0}" rpy="0 0 0"/>
+            </collision>
+        </link>
+
+        <link name="wrist_link">
+            <visual>
+                <geometry>
+                    <box size="${wrist_link_length} ${wrist_link_width} ${wrist_link_height}"/>
+                </geometry>
+                <origin xyz="0 0 ${wrist_link_height/2.0}" rpy="0 0 0"/>
+                <material name="blue"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="${wrist_link_length} ${wrist_link_width} ${wrist_link_height}"/>
+                </geometry>
+                <origin xyz="0 0 ${wrist_link_height/2.0}" rpy="0 0 0"/>
+            </collision>
+        </link>
+
+        <link name="hand_link">
+            <visual>
+                <geometry>
+                    <box size="${hand_link_length} ${hand_link_width} ${hand_link_height}"/>
+                </geometry>
+                <origin xyz="0 0 ${hand_link_height/2.0}" rpy="0 0 0"/>
+                <material name="grey"/>
+            </visual>
+            <collision>
+                <geometry>
+                    <box size="${hand_link_length} ${hand_link_width} ${hand_link_height}"/>
+                </geometry>
+                <origin xyz="0 0 ${hand_link_height/2.0}" rpy="0 0 0"/>
+            </collision>
+        </link>
+
+        <link name="tool_link">
+            <collision>
+            <geometry>
+            <sphere radius="0.001"/>
+            </geometry>
+            </collision>
+        </link>
+        
+
+        <joint name="base_link_shoulder_link" type="revolute">
+            <parent link="base_link"/>
+            <child link="shoulder_link"/>
+            <origin xyz="0 0 ${base_height}" rpy="0 0 0"/>
+            <axis xyz="0 0 1"/>
+            <limit effort="1000.0" velocity="1.0" lower="-3.14" upper="3.14"/>
+        </joint>
+
+        <joint name="shoulder_link_arm_link" type="revolute">
+            <parent link="shoulder_link"/>
+            <child link="arm_link"/>
+            <origin xyz="0 0 ${shoulder_link_length}" rpy="0 0 0"/>
+            <axis xyz="0 1 0"/>
+            <limit effort="1000.0" velocity="1.0" lower="0" upper="2.5"/>
+        </joint>
+
+        <joint name="arm_link_elbow_link" type="revolute">
+            <parent link="arm_link"/>
+            <child link="elbow_link"/>
+            <origin xyz="0 0 ${arm_link_length}" rpy="0 0 0"/>
+            <axis xyz="0 1 0"/>
+            <limit effort="1000.0" velocity="1.0" lower="0" upper="2.5"/>
+        </joint>
+
+        <joint name="elbow_link_forearm_link" type="revolute">
+            <parent link="elbow_link"/>
+            <child link="forearm_link"/>
+            <origin xyz="0 0 ${elbow_link_length}" rpy="0 0 0"/>
+            <axis xyz="0 0 1"/>
+            <limit effort="1000.0" velocity="1.0" lower="-3.14" upper="3.14"/>
+        </joint>
+
+        <joint name="forearm_link_wrist_link" type="revolute">
+            <parent link="forearm_link"/>
+            <child link="wrist_link"/>
+            <origin xyz="0 0 ${forearm_link_length}" rpy="0 0 0"/>
+            <axis xyz="0 1 0"/>
+            <limit effort="1000.0" velocity="1.0" lower="-1.57" upper="1.57"/>
+        </joint>
+
+        <joint name="wrist_link_hand_link" type="continuous">
+            <parent link="wrist_link"/>
+            <child link="hand_link"/>
+            <origin xyz="0 0 ${wrist_link_height}" rpy="0 0 0"/>
+            <axis xyz="0 0 1"/>
+        </joint>
+
+        <joint name="hand_link_tool_link" type="fixed">
+            <parent link="hand_link"/>
+            <child link="tool_link"/>
+            <origin xyz="0 0 ${hand_link_height/2.0}" rpy="0 0 0"/>
+        </joint>
+
+    </robot>

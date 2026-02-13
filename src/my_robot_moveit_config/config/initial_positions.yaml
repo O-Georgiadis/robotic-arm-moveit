@@ -1,0 +1,10 @@
+# Default initial positions for my_robot's ros2_control fake system
+
+initial_positions:
+  arm_link_elbow_link: 0
+  base_link_shoulder_link: 0
+  elbow_link_forearm_link: 0
+  forearm_link_wrist_link: 0
+  gripper_left_finger_joint: 0
+  shoulder_link_arm_link: 0
+  wrist_link_hand_link: 0
